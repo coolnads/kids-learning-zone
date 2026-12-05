@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Geography Explorer 🌍</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="back" href="../">⬅ Learning Zone</a>
+  <h1>🌍 Geography Explorer</h1>
+  <div class="score">⭐ <span id="stars">0</span> &nbsp; 🛂 <span id="stamps">0</span></div>
+</header>
+
+<nav id="tabs">
+  <button data-zone="map" class="active">🗺️ World Map</button>
+  <button data-zone="quiz">🏳️ Capitals & Flags</button>
+  <button data-zone="oceans">🌊 Oceans</button>
+  <button data-zone="land">⛰️ Landscapes</button>
+  <button data-zone="earth">🌋 How Earth Was Made</button>
+  <button data-zone="quests">🏅 Geo Quests</button>
+</nav>
+
+<main>
+  <!-- 1. WORLD MAP -->
+  <section id="map" class="zone active">
+    <div class="toolbar">
+      <select id="continent">
+        <option value="all">All continents</option>
+        <option>Africa</option><option>Americas</option><option>Asia</option>
+        <option>Europe</option><option>Oceania</option>
+      </select>
+      <input id="search" placeholder="🔎 Find a country...">
+    </div>
+    <div class="map-wrap">
+      <div id="worldmap"></div>
+      <aside id="countryCard" class="card">
+        <h2>Tap a country!</h2>
+        <p>Every new country you explore earns a passport stamp 🛂</p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. QUIZ -->
+  <section id="quiz" class="zone">
+    <div class="toolbar">
+      <select id="quizMode">
+        <option value="flag">Which country is this flag?</option>
+        <option value="capital">What is the capital?</option>
+        <option value="reverse">Which country has this capital?</option>
+      </select>
+      <select id="quizLevel">
+        <option value="easy">Easy (big countries)</option>
+        <option value="medium">Medium</option>
+        <option value="hard">Hard (all countries)</option>
+      </select>
+      <button id="startQuiz" class="go">Start ▶</button>
+    </div>
+    <div id="quizBox" class="card big"><p>Choose a mode and press Start!</p></div>
+  </section>
+
+  <!-- 3. OCEANS -->
+  <section id="oceans" class="zone">
+    <div id="oceanCards" class="grid"></div>
+    <div class="card dive">
+      <h2>🤿 Dive Deeper</h2>
+      <input type="range" id="depth" min="0" max="11000" step="100" value="0">
+      <div id="depthInfo"></div>
+    </div>
+  </section>
+
+  <!-- 4. LANDSCAPES -->
+  <section id="land" class="zone">
+    <div id="landCards" class="grid"></div>
+  </section>
+
+  <!-- 5. EARTH -->
+  <section id="earth" class="zone">
+    <div class="card">
+      <h2>⏳ Earth's Timeline</h2>
+      <input type="range" id="timeline" min="0" max="7" value="0">
+      <div id="timeInfo"></div>
+    </div>
+    <div class="card">
+      <h2>🧅 Layers of the Earth</h2>
+      <div id="layers"></div>
+    </div>
+  </section>
+
+  <!-- 6. QUESTS -->
+  <section id="quests" class="zone">
+    <div id="questBox" class="card big"></div>
+    <div class="card"><h2>🏅 My Badges</h2><div id="badges" class="badges"></div></div>
+    <div class="card"><h2>🛂 My Passport</h2><div id="passport" class="passport"></div></div>
+  </section>
+</main>
+
+<div id="toast"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
