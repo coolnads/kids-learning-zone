@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Health &amp; Science Explorer 🫀</title>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header>
+  <a class="back" href="../">⬅ Learning Zone</a>
+  <h1>🫀 Health &amp; Science Explorer</h1>
+  <div class="score"><span id="buddyFace" title="Body Buddy">🐣</span> ⭐ <span id="stars">0</span> 🔥 <span id="streak">0</span></div>
+</header>
+
+<nav id="tabs">
+  <button data-zone="body" class="active">🫀 My Amazing Body</button>
+  <button data-zone="mission">🎯 Today's Mission</button>
+  <button data-zone="album">🃏 Card Album</button>
+  <button data-zone="diary">📔 My Diary</button>
+  <button data-zone="badges">🏅 Badges</button>
+</nav>
+
+<main>
+  <!-- 1. MY AMAZING BODY -->
+  <section id="body" class="zone active">
+    <div id="layerBtns" class="toolbar center"></div>
+    <div class="body-wrap">
+      <div class="card figure">
+        <svg id="bodySvg" viewBox="0 0 300 600" role="img" aria-label="Interactive human body">
+          <!-- base silhouette (always drawn) -->
+          <g id="silhouette">
+            <circle cx="150" cy="68" r="46"/>
+            <rect x="135" y="108" width="30" height="24"/>
+            <rect x="92" y="128" width="116" height="200" rx="30"/>
+            <rect x="56" y="138" width="32" height="190" rx="16" transform="rotate(8 72 140)"/>
+            <rect x="212" y="138" width="32" height="190" rx="16" transform="rotate(-8 228 140)"/>
+            <circle cx="46" cy="338" r="16"/><circle cx="254" cy="338" r="16"/>
+            <rect x="100" y="306" width="44" height="256" rx="20"/>
+            <rect x="156" y="306" width="44" height="256" rx="20"/>
+            <ellipse cx="116" cy="566" rx="26" ry="12"/><ellipse cx="184" cy="566" rx="26" ry="12"/>
+          </g>
+
+          <!-- OUTSIDE -->
+          <g class="layer" data-layer="skin">
+            <path d="M104 60 Q106 18 150 20 Q194 18 196 60 Q182 38 150 40 Q118 38 104 60Z" fill="#6d4c41"/>
+            <g class="part" data-part="eyes">
+              <circle cx="134" cy="66" r="9" fill="#fff"/><circle cx="166" cy="66" r="9" fill="#fff"/>
+              <circle cx="135" cy="67" r="5" fill="#2d3436"/><circle cx="167" cy="67" r="5" fill="#2d3436"/>
+            </g>
+            <g class="part" data-part="teeth">
+              <path d="M132 88 Q150 108 168 88Z" fill="#c0392b"/>
+              <rect x="138" y="88" width="24" height="7" rx="2" fill="#fff"/>
+            </g>
+            <circle cx="122" cy="84" r="6" fill="#fab1a0" opacity=".7"/><circle cx="178" cy="84" r="6" fill="#fab1a0" opacity=".7"/>
+            <g class="part" data-part="skin">
+              <circle cx="46" cy="338" r="18" fill="transparent"/><circle cx="254" cy="338" r="18" fill="transparent"/>
+              <rect x="96" y="140" width="108" height="170" rx="26" fill="transparent"/>
+              <rect x="100" y="320" width="100" height="230" fill="transparent"/>
+            </g>
+            <text x="150" y="235" class="hint">tap me!</text>
+          </g>
+
+          <!-- MUSCLES -->
+          <g class="layer" data-layer="muscles">
+            <ellipse cx="124" cy="160" rx="24" ry="16" class="mdeco"/><ellipse cx="176" cy="160" rx="24" ry="16" class="mdeco"/>
+            <ellipse cx="88" cy="146" rx="14" ry="12" class="mdeco"/><ellipse cx="212" cy="146" rx="14" ry="12" class="mdeco"/>
+            <g class="part" data-part="abs">
+              <rect x="128" y="190" width="20" height="26" rx="6"/><rect x="152" y="190" width="20" height="26" rx="6"/>
+              <rect x="128" y="221" width="20" height="26" rx="6"/><rect x="152" y="221" width="20" height="26" rx="6"/>
+              <rect x="128" y="252" width="20" height="26" rx="6"/><rect x="152" y="252" width="20" height="26" rx="6"/>
+            </g>
+            <g class="part" data-part="biceps">
+              <ellipse cx="67" cy="200" rx="13" ry="32" transform="rotate(8 67 200)"/>
+              <ellipse cx="233" cy="200" rx="13" ry="32" transform="rotate(-8 233 200)"/>
+            </g>
+            <g class="part" data-part="quads">
+              <ellipse cx="122" cy="385" rx="19" ry="58"/><ellipse cx="178" cy="385" rx="19" ry="58"/>
+            </g>
+            <ellipse cx="122" cy="490" rx="14" ry="38" class="mdeco"/><ellipse cx="178" cy="490" rx="14" ry="38" class="mdeco"/>
+          </g>
+
+          <!-- SKELETON -->
+          <g class="layer" data-layer="skeleton">
+            <g class="part bone" data-part="skull">
+              <circle cx="150" cy="62" r="38"/>
+              <path d="M126 88 Q150 118 174 88 L170 100 Q150 116 130 100Z"/>
+              <circle cx="136" cy="62" r="9" class="socket"/><circle cx="164" cy="62" r="9" class="socket"/>
+              <path d="M150 70 L145 82 L155 82Z" class="socket"/>
+            </g>
+            <g class="part bone" data-part="spine" id="spineG"></g>
+            <g class="part bone" data-part="ribs" id="ribsG"></g>
+            <path class="bone deco" d="M112 300 Q150 280 188 300 L182 334 Q150 350 118 334Z"/>
+            <line class="bonel" style="filter:drop-shadow(0 0 1px #a89f88)" x1="76" y1="150" x2="64" y2="240"/><line class="bonel" style="filter:drop-shadow(0 0 1px #a89f88)" x1="64" y1="244" x2="50" y2="322"/>
+            <line class="bonel" style="filter:drop-shadow(0 0 1px #a89f88)" x1="224" y1="150" x2="236" y2="240"/><line class="bonel" style="filter:drop-shadow(0 0 1px #a89f88)" x1="236" y1="244" x2="250" y2="322"/>
+            <line class="bonel" style="filter:drop-shadow(0 0 1px #a89f88)" x1="124" y1="456" x2="122" y2="550"/><line class="bonel" style="filter:drop-shadow(0 0 1px #a89f88)" x1="176" y1="456" x2="178" y2="550"/>
+            <g class="part bone" data-part="femur">
+              <line class="bonel thick" x1="126" y1="332" x2="123" y2="448"/><line class="bonel thick" x1="174" y1="332" x2="177" y2="448"/>
+              <circle cx="123" cy="452" r="9"/><circle cx="177" cy="452" r="9"/>
+              <circle cx="128" cy="330" r="8"/><circle cx="172" cy="330" r="8"/>
+            </g>
+          </g>
+
+          <!-- ORGANS -->
+          <g class="layer" data-layer="organs">
+            <g class="part" data-part="brain">
+              <ellipse cx="150" cy="56" rx="34" ry="25" fill="#fd79a8"/>
+              <path d="M126 52 q8 -10 16 0 q8 10 16 0 q8 -10 16 0 M130 66 q10 -8 20 0 q10 8 20 0 M150 32 L150 80" stroke="#c44569" stroke-width="2" fill="none"/>
+            </g>
+            <g class="part" data-part="lungs">
+              <ellipse cx="124" cy="186" rx="23" ry="44" fill="#fab1c0"/>
+              <ellipse cx="179" cy="190" rx="19" ry="38" fill="#fab1c0"/>
+              <path d="M150 132 L150 160 M150 160 L130 172 M150 160 L172 172" stroke="#e17090" stroke-width="5" fill="none" stroke-linecap="round"/>
+            </g>
+            <g class="part" data-part="heart">
+              <path d="M163 222 C140 206 142 186 154 186 C160 186 163 191 163 195 C163 191 166 186 172 186 C184 186 186 206 163 222Z" fill="#d63031"/>
+            </g>
+            <g class="part" data-part="liver"><path d="M100 236 Q104 222 150 226 Q156 238 146 252 Q120 258 100 236Z" fill="#a0522d"/></g>
+            <g class="part" data-part="stomach"><path d="M158 234 Q186 226 192 246 Q194 266 172 268 Q160 262 166 254 Q154 246 158 234Z" fill="#ffb38a"/></g>
+            <g class="part" data-part="kidneys">
+              <ellipse cx="104" cy="268" rx="8" ry="14" fill="#8e44ad"/><ellipse cx="196" cy="268" rx="8" ry="14" fill="#8e44ad"/>
+            </g>
+            <g class="part" data-part="intestines">
+              <rect x="116" y="266" width="68" height="44" rx="18" fill="#f8a5a5"/>
+              <path d="M124 276 q10 8 20 0 q10 -8 20 0 q10 8 14 2 M124 290 q10 8 20 0 q10 -8 20 0 q10 8 14 2" stroke="#d98080" stroke-width="3" fill="none"/>
+            </g>
+            <g class="part" data-part="bladder"><ellipse cx="150" cy="322" rx="13" ry="10" fill="#fdcb6e"/></g>
+          </g>
+        </svg>
+      </div>
+      <aside id="partCard" class="card">
+        <h2>Tap a body part! 👆</h2>
+        <p>Choose a layer at the top to peel back the skin and see muscles, bones and organs.</p>
+        <div id="chips" class="chips"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. TODAY'S MISSION -->
+  <section id="mission" class="zone">
+    <div id="missionBox" class="card big"></div>
+  </section>
+
+  <!-- 3. CARD ALBUM -->
+  <section id="album" class="zone">
+    <div class="card buddy" id="buddyCard"></div>
+    <div id="albumGrid" class="grid"></div>
+  </section>
+
+  <!-- 4. DIARY -->
+  <section id="diary" class="zone">
+    <div class="card"><h2>📔 My Learning Diary</h2><p>Every mission ends with a little think about what you learned. Here they all are!</p></div>
+    <div id="diaryList"></div>
+  </section>
+
+  <!-- 5. BADGES -->
+  <section id="badges" class="zone">
+    <div class="card"><h2>🏅 My Badges</h2><div id="badgeList" class="badges"></div></div>
+    <div class="card"><h2>🚧 Coming soon</h2>
+      <div class="soon"><span>👅 Super Senses Lab</span><span>🥦 Healthy Me</span><span>🤸 Move &amp; Focus</span><span>🔬 Science Lab</span><span>🌱 My Science Diary</span></div>
+    </div>
+  </section>
+</main>
+
+<div id="toast"></div>
+<script src="body-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
