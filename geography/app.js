@@ -58,7 +58,7 @@ const map=L.map("worldmap",{worldCopyJump:false,minZoom:1,maxZoom:7,zoomSnap:0.5
 let geoLayer;
 const COLORS={Africa:"#fdcb6e",Americas:"#55efc4",Asia:"#ff7675",Europe:"#b388ff",Oceania:"#ffb142",Antarctic:"#dfe6e9"};
 function loadMap(){
-  fetch("world.geo.json").then(r=>r.json()).then(geo=>{
+  fetch("world.geo.json?v=2").then(r=>r.json()).then(geo=>{
     geoLayer=L.geoJSON(geo,{
       style:f=>{const c=byCode[f.id];return{color:"#ffffff",weight:1,fillOpacity:.7,fillColor:c?COLORS[c.region]||"#ccc":"#ccc"};},
       onEachFeature:(f,layer)=>{
