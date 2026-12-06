@@ -31,23 +31,19 @@ document.querySelectorAll("#tabs button").forEach(btn=>btn.onclick=()=>{
 // ---------- COUNTRY DATA (live) ----------
 let COUNTRIES=[]; const byCode={};
 const fmt=n=>n.toLocaleString("en-GB");
-fetch("https://restcountries.com/v3.1/all?fields=name,capital,flags,population,region,subregion,languages,currencies,cca3,area")
- .then(r=>r.json()).then(data=>{
-   COUNTRIES=data.filter(c=>c.capital&&c.capital.length);
-   COUNTRIES.forEach(c=>byCode[c.cca3]=c);
-   loadMap();
- }).catch(()=>toast("Couldn't load countries. Check the internet!"));
+COUNTRIES=COUNTRY_DATA;
+COUNTRIES.forEach(c=>byCode[c.cca3]=c);
 
 function countryCard(c){
   const langs=c.languages?Object.values(c.languages).join(", "):"-";
   const cur=c.currencies?Object.values(c.currencies).map(x=>x.name).join(", "):"-";
-  const big=c.population>100e6?"That's more than 100 million people!":c.population<1e6?"That's fewer people than live in many big cities!":"";
+  const big=!c.population?"":c.population>100e6?"That's more than 100 million people!":c.population<1e6?"That's fewer people than live in many big cities!":"";
   $("countryCard").innerHTML=`
-   <img class="flag" src="${c.flags.png}" alt="Flag of ${c.name.common}">
+   <img class="flag" src="${c.flags.png}" alt="Flag of ${c.name.common}" onerror="this.outerHTML='<div class=emoji>${c.emoji}</div>'">
    <h2>${c.name.common}</h2>
    <p>🏛️ <b>Capital:</b> ${c.capital[0]}</p>
    <p>🌎 <b>Region:</b> ${c.subregion||c.region}</p>
-   <p>👨‍👩‍👧 <b>People:</b> ${fmt(c.population)}</p>
+   <p>👨‍👩‍👧 <b>People:</b> ${c.population?fmt(c.population):"Not many!"}</p>
    <p>📏 <b>Size:</b> ${fmt(Math.round(c.area))} km²</p>
    <p>🗣️ <b>Languages:</b> ${langs}</p>
    <p>💰 <b>Money:</b> ${cur}</p>
@@ -57,14 +53,14 @@ function countryCard(c){
 }
 
 // ---------- 1. WORLD MAP ----------
-const map=L.map("worldmap",{worldCopyJump:true}).setView([20,0],2);
-L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{attribution:"© OpenStreetMap, © CARTO",maxZoom:8}).addTo(map);
+const map=L.map("worldmap",{worldCopyJump:false,minZoom:1,maxZoom:7,zoomSnap:0.5,maxBounds:[[-85,-200],[85,200]],attributionControl:false}).setView([20,10],1.5);
+// No online map tiles needed: countries are drawn from world.geo.json on an ocean background
 let geoLayer;
-const COLORS={Africa:"#fdcb6e",Americas:"#55efc4",Asia:"#ff7675",Europe:"#74b9ff",Oceania:"#a29bfe",Antarctic:"#dfe6e9"};
+const COLORS={Africa:"#fdcb6e",Americas:"#55efc4",Asia:"#ff7675",Europe:"#b388ff",Oceania:"#ffb142",Antarctic:"#dfe6e9"};
 function loadMap(){
-  fetch("https://raw.githubusercontent.com/johan/world.geo.json/master/countries.geo.json").then(r=>r.json()).then(geo=>{
+  fetch("world.geo.json").then(r=>r.json()).then(geo=>{
     geoLayer=L.geoJSON(geo,{
-      style:f=>{const c=byCode[f.id];return{color:"#fff",weight:1,fillOpacity:.7,fillColor:c?COLORS[c.region]||"#ccc":"#ccc"};},
+      style:f=>{const c=byCode[f.id];return{color:"#ffffff",weight:1,fillOpacity:.7,fillColor:c?COLORS[c.region]||"#ccc":"#ccc"};},
       onEachFeature:(f,layer)=>{
         layer.on("click",()=>{const c=byCode[f.id]; if(c){countryCard(c); map.fitBounds(layer.getBounds(),{maxZoom:5});}});
         layer.on("mouseover",()=>layer.setStyle({fillOpacity:1,weight:2}));
@@ -89,12 +85,12 @@ const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1])
 function pool(level){
   if(level==="easy")return COUNTRIES.filter(c=>EASY.includes(c.name.common));
   if(level==="medium")return COUNTRIES.filter(c=>c.population>5e6);
-  return COUNTRIES;
+  return COUNTRIES.filter(c=>c.independent);
 }
 function askQuestion(box,mode,level,onDone){
   const p=pool(level); const opts=shuffle(p).slice(0,4); const ans=opts[0]; const choices=shuffle(opts);
   let q,label;
-  if(mode==="flag"){q=`<img class="flag" src="${ans.flags.png}"><p>Which country has this flag?</p>`;label=c=>c.name.common;}
+  if(mode==="flag"){q=`<img class="flag" src="${ans.flags.png}" onerror="this.outerHTML='<div class=emoji style=font-size:6rem>${ans.emoji}</div>'"><p>Which country has this flag?</p>`;label=c=>c.name.common;}
   else if(mode==="capital"){q=`<h2>${ans.name.common}</h2><p>What is the capital city?</p>`;label=c=>c.capital[0];}
   else{q=`<h2>${ans.capital[0]}</h2><p>This is the capital of which country?</p>`;label=c=>c.name.common;}
   box.innerHTML=q+`<div class="answers">${choices.map((c,i)=>`<button data-i="${i}">${label(c)}</button>`).join("")}</div>`;
@@ -162,4 +158,5 @@ function newQuest(){
   };
 }
 
+loadMap();
 refreshHUD();
