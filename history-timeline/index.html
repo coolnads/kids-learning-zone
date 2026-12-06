@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Time Travel: 1900 to Now ⏳</title>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header>
+  <a class="back" href="../">⬅ Learning Zone</a>
+  <h1>⏳ Time Travel: 1900 to Now</h1>
+  <div class="score">⭐ <span id="stars">0</span> &nbsp; 🎟️ <span id="tickets">0</span></div>
+</header>
+
+<nav id="tabs">
+  <button data-zone="timeline" class="active">⏳ Timeline</button>
+  <button data-zone="thennow">🔄 Then &amp; Now</button>
+  <button data-zone="quiz">🧩 Time Quiz</button>
+  <button data-zone="mine">🎟️ My Tickets</button>
+</nav>
+
+<main>
+  <!-- 1. TIMELINE -->
+  <section id="timeline" class="zone active">
+    <div class="strip-wrap">
+      <button class="arrow" id="prevD" aria-label="Previous decade">◀</button>
+      <div id="strip" class="strip"></div>
+      <button class="arrow" id="nextD" aria-label="Next decade">▶</button>
+    </div>
+    <div id="decadePanel"></div>
+  </section>
+
+  <!-- 2. THEN & NOW -->
+  <section id="thennow" class="zone">
+    <div class="card">
+      <h2>🔄 Then &amp; Now</h2>
+      <p>Slide through time to see how life has changed!</p>
+      <input type="range" id="tnSlider" min="0" max="12" value="0" aria-label="Choose a decade">
+      <div class="tn-years"><span>1900</span><span>1960</span><span>Today</span></div>
+      <h3 id="tnTitle"></h3>
+      <div id="tnGrid" class="tn-grid"></div>
+    </div>
+  </section>
+
+  <!-- 3. QUIZ -->
+  <section id="quiz" class="zone">
+    <div class="toolbar center">
+      <select id="quizMode">
+        <option value="first">⏮️ Which came first?</option>
+        <option value="decade">📅 Which decade was it?</option>
+      </select>
+      <button id="startQuiz" class="go">Start ▶</button>
+    </div>
+    <div id="quizBox" class="card big"><p>Pick a game and press Start!</p><p>Tip: collect tickets on the timeline first. They'll help you!</p></div>
+  </section>
+
+  <!-- 4. MY TICKETS -->
+  <section id="mine" class="zone">
+    <div class="card"><h2>🎟️ My Time Tickets</h2><p>Tap any event on the timeline to collect its ticket.</p><div id="progress"></div></div>
+    <div class="card"><h2>🏅 My Badges</h2><div id="badgeList" class="badges"></div></div>
+    <div class="card"><h2>🚧 Coming soon</h2><div class="soon"><span>🏺 Ancient World</span><span>🏰 Medieval Times</span><span>⚓ Age of Explorers</span><span>🏭 Victorians and Inventions</span></div></div>
+  </section>
+</main>
+
+<div id="toast"></div>
+<script src="timeline-data.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
